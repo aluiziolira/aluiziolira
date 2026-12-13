@@ -1,29 +1,31 @@
 # Aluízio Lira
 
-**Senior Backend Engineer** | Python · AWS · Distributed Systems · PostgreSQL
+**Senior Backend Engineer · Distributed Systems · Python & AWS**
 
-5+ years in Python and AWS building distributed backend services and high-throughput data pipelines where reliability, latency, and cloud unit economics matter. Beyond architecture and production ownership, I mentor engineers, raise delivery standards, and build AI-assisted workflows with reusable MCP tools.
+I build and operate **data-intensive systems**. My work focuses on keeping queues moving, recovering interrupted jobs, and controlling cloud costs as traffic grows.
 
-## Selected Work
+[Engineering case studies](https://aluiziolira.dev) · [LinkedIn](https://www.linkedin.com/in/aluiziolira) · [hi@aluiziolira.dev](mailto:hi@aluiziolira.dev)
 
-- **Search extraction scaling (`ECS Fargate`, `SQS`, `Aurora PostgreSQL`):** Migrated a throttled search-engine service from Lambda and tuned worker concurrency, autoscaling, caching, and DB hot paths, cutting unit cost **~92%** at **4-8x volume**, median job time from **12.8s to 4.1s**, and backlog wait from **~1.3-2.4h to ~2 min**.
-- **Platform migration (`AWS Lambda → ECS Fargate`):** Drove the move for continuous workers on a **120M+ requests/day** platform (`SQS`, `SNS`, proxy traffic) via gated production load shifts on shared queues with one-parameter rollback and no consumer gap, cutting total AWS costs **~50%**.
-- **Aurora PostgreSQL upgrade (`15.12 → 18.3`):** Led a cross-team upgrade across 33 repos via Terraform and a planned cutover to a fresh cluster (**2M+ records/day**), reclaiming **~75%** initial storage bloat for **~25%** lower monthly DB spend and standardized pooling/alerting.
-- **Infrastructure standardization (`Terraform`, `CI/CD`):** Replaced ad-hoc Serverless Framework and CloudFormation setups with reusable Terraform modules and centralized CI/CD pipelines, cutting deployment times **~70%**.
+## Production work
 
-## Portfolio
+- **Scaling search workers.** I replaced fixed batches with a continuous worker pool and scaled capacity by backlog per running task. Median queue age fell from **about 132 minutes to 3**. Caching configuration and combining writes cut SQL statements per job **from 11 to 3**.
+- **Upgrading Aurora PostgreSQL.** I diagnosed storage bloat, checked driver compatibility across **33 repositories**, and helped coordinate the migration from PostgreSQL 15 to 18. Moving to a fresh cluster on the same compute tier reduced storage volume by **about 60%** and monthly production RDS spend by **25%**.
+- **Moving long-running workers to ECS Fargate.** On a platform handling **120M+ daily requests** across SQS, SNS, and proxy traffic, I proposed the move from Lambda, migrated one worker, and validated the phased rollout. Both runtimes consumed the same queues, so we could roll back with one configuration change.
+- **Making failures searchable.** I built a pipeline for **millions of error events a day**. Kinesis ingested the events and Glue wrote partitioned Parquet files to S3, so engineers could investigate failures with SQL in Athena.
 
-- **[Async-Patterns Performance Lab](https://github.com/aluiziolira/async-patterns):** Python `asyncio` library with bounded concurrency, circuit breakers, jittered backoff, and backpressure queues (**130 to 2,500 req/s** in benchmarks).
-- **[Rate Limit Patterns](https://github.com/aluiziolira/rate-limit-patterns):** Distributed Python rate limiter (Token Bucket, Sliding Window, Leaky Bucket) with atomic **Redis/Lua** `EVALSHA` enforcement and parity contract tests.
-- **[Mini Agent Telemetry Lab](https://github.com/aluiziolira/mini-agent-telemetry-lab):** Framework-agnostic **Django/PostgreSQL** observability backend for AI agents with OTel-style spans, idempotent ingestion, async evaluation, and Prometheus metrics.
-- **[SQL Throughput Challenge](https://github.com/aluiziolira/sql-throughput-challenge):** Reproducible **PostgreSQL** 1M-row bulk-read benchmark (**124K rows/sec** via multiprocessing, **97%** lower peak memory via async streaming cursors).
+## Independent projects
 
-## Stack
+- [**Async-Patterns Performance Lab**](https://github.com/aluiziolira/async-patterns) benchmarks synchronous and asynchronous HTTP clients. In the lab workload, throughput rose from **130 to 2,500 requests per second**. The code implements bounded concurrency, retry budgets, and circuit breakers.
+- [**Rate Limit Patterns**](https://github.com/aluiziolira/rate-limit-patterns) implements three rate limiting algorithms. Redis runs each check and update atomically with Lua. Contract tests check that the Redis and in-memory implementations make the same decisions.
+- [**SQL Throughput Challenge**](https://github.com/aluiziolira/sql-throughput-challenge) compares five PostgreSQL read strategies on one million rows. Multiprocessing reached **124,378 rows per second**. Streaming with an async cursor used **97% less peak memory** than loading all rows at once.
+- [**Mini Agent Telemetry Lab**](https://github.com/aluiziolira/mini-agent-telemetry-lab) uses Django and PostgreSQL to ingest traces, recognize duplicate submissions, and reject new spans after a run closes.
 
-- **Backend:** Python, Django, Django REST Framework, FastAPI, asyncio
-- **Data & persistence:** PostgreSQL, SQLAlchemy, asyncpg, SQL
-- **Cloud & delivery:** AWS (ECS Fargate, Lambda, Aurora/RDS, SQS, SNS, S3, Kinesis, Athena), Terraform, Docker, CI/CD
-- **Also used:** Go in portfolio systems; scikit-learn for workload prioritization
+## Technical focus
+
+- **Python backends** — asyncio, Django, Django REST Framework, FastAPI, pytest
+- **Distributed systems** — queues, bounded concurrency, backpressure, idempotency, retries, checkpointing
+- **Data storage** — PostgreSQL, Amazon RDS and Aurora, SQLAlchemy, asyncpg, Redis
+- **AWS and delivery** — ECS Fargate, Lambda, SQS, SNS, EventBridge, S3, Kinesis, Glue, Athena, CloudWatch, Terraform, Docker, CI/CD
 
 ## Credentials
 
@@ -31,10 +33,5 @@
 <a href="https://www.credly.com/badges/bf2c4386-88a8-4f25-8fe5-c3573b128273"><img src="https://images.credly.com/images/1a634b4e-3d6b-4a74-b118-c0dcb429e8d2/image.png" alt="AWS Certified Machine Learning Engineer - Associate badge" width="125" height="125"></a>
 </p>
 
-- **Certification:** [AWS Certified Machine Learning Engineer - Associate](https://www.credly.com/badges/bf2c4386-88a8-4f25-8fe5-c3573b128273) (valid February 2026 - February 2029)
-- **Course completions (2026):** [MCP: Advanced Topics](https://verify.skilljar.com/c/89absohofk4b) and [Claude Code in Action](https://verify.skilljar.com/c/bkqqi5i5qns6)
-
-## Contact
-
-- [hi@aluiziolira.dev](mailto:hi@aluiziolira.dev)
-- [linkedin.com/in/aluiziolira](https://linkedin.com/in/aluiziolira)
+- [AWS Certified Machine Learning Engineer - Associate](https://www.credly.com/badges/bf2c4386-88a8-4f25-8fe5-c3573b128273) (February 2026 – February 2029)
+- Courses completed in 2026 include [MCP: Advanced Topics](https://verify.skilljar.com/c/89absohofk4b) and [Claude Code in Action](https://verify.skilljar.com/c/bkqqi5i5qns6).
